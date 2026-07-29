@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+
+# 本地生产数据导出，勿提交
+1.txt
+1.xlsx
