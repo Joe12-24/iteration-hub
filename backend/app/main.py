@@ -3,13 +3,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, dashboard, feedback, health, pgsql_preview, triage, work_orders
+from app.api import auth, dashboard, feedback, health, pgsql_preview, triage, work_orders, workbench
 from app.config import settings
+from app.db.session import init_db
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # TODO P1: init DB, start APScheduler sync jobs
+    init_db()
     yield
 
 
@@ -35,3 +36,4 @@ app.include_router(pgsql_preview.router, prefix="/api/pgsql-preview", tags=["pgs
 app.include_router(triage.router, prefix="/api/triage", tags=["triage"])
 app.include_router(work_orders.router, prefix="/api/work-orders", tags=["work-orders"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["dashboard"])
+app.include_router(workbench.router, prefix="/api/workbench", tags=["workbench"])

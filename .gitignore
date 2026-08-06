@@ -7,6 +7,7 @@ node_modules/
 dist/
 *.log
 *.tsbuildinfo
+backend/data/
 
 # 本地生产数据导出，勿提交
 1.txt

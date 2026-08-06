@@ -37,3 +37,5 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
     role: UserRole
     display_name: str
+    username: str
+    assignees: list[str] = []

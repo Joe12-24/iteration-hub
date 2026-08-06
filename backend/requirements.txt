@@ -11,3 +11,4 @@ httpx>=0.28.0
 apscheduler>=3.10.4
 redis>=5.2.0
 python-multipart>=0.0.17
+pytest>=8.3.0

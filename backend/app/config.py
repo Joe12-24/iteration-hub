@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     app_secret_key: str = "change-me"
 
     hub_database_url: str = "postgresql+asyncpg://hub:hub@localhost:5433/iteration_hub"
+    sqlite_filename: str = "iteration_hub.db"
     mindsearch_database_url: str = ""
     redis_url: str = "redis://localhost:6379/0"
 

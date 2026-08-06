@@ -4,7 +4,7 @@
       <h2>MindSearch 迭代管理</h2>
       <el-form :model="form" @submit.prevent="onSubmit">
         <el-form-item label="用户名">
-          <el-input v-model="form.username" placeholder="admin / ckp / business / shiye" />
+          <el-input v-model="form.username" placeholder="gaoju / jinjing / shiyu / owner_biso / admin" />
         </el-form-item>
         <el-form-item label="密码">
           <el-input v-model="form.password" type="password" show-password />
@@ -33,7 +33,13 @@ async function onSubmit() {
   loading.value = true
   try {
     const { data } = await http.post('/auth/login', form)
-    auth.setAuth(data.access_token, data.role as UserRole, data.display_name)
+    auth.setAuth(
+      data.access_token,
+      data.role as UserRole,
+      data.display_name,
+      data.username ?? form.username,
+      data.assignees ?? [],
+    )
     router.push('/dashboard')
   } catch {
     ElMessage.error('登录失败')

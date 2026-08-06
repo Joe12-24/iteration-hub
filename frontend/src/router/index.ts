@@ -21,6 +21,8 @@ const router = createRouter({
         { path: 'feedback/:id', name: 'feedback-detail', component: () => import('@/views/FeedbackDetailView.vue') },
         { path: 'pgsql-preview', name: 'pgsql-preview', component: () => import('@/views/PgsqlPreviewView.vue') },
         { path: 'work-orders', name: 'work-orders', component: () => import('@/views/WorkOrdersView.vue') },
+        { path: 'workbench', name: 'workbench', component: () => import('@/views/WorkbenchListView.vue') },
+        { path: 'workbench/:id', name: 'workbench-detail', component: () => import('@/views/WorkbenchDetailView.vue') },
       ],
     },
   ],

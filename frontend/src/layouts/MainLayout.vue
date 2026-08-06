@@ -12,6 +12,9 @@
         <el-menu-item v-if="auth.role === 'agent_lead'" index="/pgsql-preview">
           <span>PGSQL 数据预览</span>
         </el-menu-item>
+        <el-menu-item index="/workbench">
+          <span>Badcase 工作台</span>
+        </el-menu-item>
         <el-menu-item index="/work-orders">
           <span>我的待办</span>
         </el-menu-item>
